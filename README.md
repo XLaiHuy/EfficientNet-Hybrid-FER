@@ -267,11 +267,35 @@ Probability Distribution:
 
 ## 🖼️ Visualizations & Qualitative Analysis
 
-### Training Curves (Accuracy & Loss Progression)
-![Training Curves](assets/h3.jpg)
+### 1. 🏆 Proposed EfficientNet-B0 + Custom LSTM on FER-2013 (In-the-Wild)
+> **Figure 1:** Training & Validation Accuracy curve (Phase 1 Warmup + Phase 2 Fine-Tuning), Confusion Matrix, and Classification Report ($67.72\%$ Accuracy).
+<p align="center">
+  <img src="assets/h1.jpg" alt="EfficientNet-B0 + Custom LSTM on FER-2013" width="95%" />
+</p>
 
-### Confusion Matrix (Class Separation)
-![Confusion Matrix](assets/h4.jpg)
+---
+
+### 2. 🏆 Proposed EfficientNet-B0 + Custom LSTM on CK+ (Transfer Learning)
+> **Figure 2:** Convergence History, Confusion Matrix, and Classification Report on the CK+ dataset ($94.09\%$ Accuracy, $0.98$ F1-Score for Surprise).
+<p align="center">
+  <img src="assets/h2.jpg" alt="EfficientNet-B0 + Custom LSTM on CK+" width="95%" />
+</p>
+
+---
+
+### 3. 📉 Baseline EfficientNet-B0 + Multi-Stage CNN Head on FER-2013
+> **Figure 3:** Training vs. Validation Accuracy and Cross-Entropy Loss curves for the baseline CNN architecture on FER-2013 ($64.26\%$ Accuracy).
+<p align="center">
+  <img src="assets/h3.jpg" alt="Baseline EfficientNet-B0 + CNN on FER-2013" width="95%" />
+</p>
+
+---
+
+### 4. 📉 Baseline EfficientNet-B0 + Multi-Stage CNN Head on CK+
+> **Figure 4:** Training vs. Validation Accuracy and Loss curves for the baseline CNN architecture on CK+ ($75.41\%$ Accuracy).
+<p align="center">
+  <img src="assets/h4.jpg" alt="Baseline EfficientNet-B0 + CNN on CK+" width="95%" />
+</p>
 
 ---
 
