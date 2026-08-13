@@ -1,6 +1,12 @@
 import torch
 import torch.nn as nn
-import timm
+
+try:
+    import timm
+    HAS_TIMM = True
+except ImportError:
+    HAS_TIMM = False
+    import torchvision.models as models
 
 
 class EmotionCNNBaselineModel(nn.Module):
@@ -10,9 +16,18 @@ class EmotionCNNBaselineModel(nn.Module):
     """
     def __init__(self, num_classes: int = 7, pretrained: bool = True):
         super(EmotionCNNBaselineModel, self).__init__()
-        self.backbone = timm.create_model("efficientnet_b0", pretrained=pretrained, features_only=True)
-        self.feature_dim = self.backbone.feature_info[-1]['num_chs']  # 1280
         
+        if HAS_TIMM:
+            self.backbone = timm.create_model("efficientnet_b0", pretrained=pretrained, features_only=True)
+            self.feature_dim = self.backbone.feature_info[-1]['num_chs']  # 1280
+            self.is_timm = True
+        else:
+            weights = models.EfficientNet_B0_Weights.DEFAULT if pretrained else None
+            eff = models.efficientnet_b0(weights=weights)
+            self.backbone = eff.features
+            self.feature_dim = 1280
+            self.is_timm = False
+            
         self.global_pool = nn.AdaptiveAvgPool2d(1)
         self.head = nn.Sequential(
             nn.Linear(self.feature_dim, 512),
@@ -37,6 +52,9 @@ class EmotionCNNBaselineModel(nn.Module):
             # Squeeze sequence dimension if present
             x = x.squeeze(1)
             
-        features = self.backbone(x)[-1]
+        if self.is_timm:
+            features = self.backbone(x)[-1]
+        else:
+            features = self.backbone(x)
         x_f = self.global_pool(features).flatten(1)
         return self.head(x_f)

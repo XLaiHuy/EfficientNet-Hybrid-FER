@@ -1,7 +1,13 @@
 import torch
 import torch.nn as nn
-import timm
 from .custom_lstm_cell import CustomLSTMCell
+
+try:
+    import timm
+    HAS_TIMM = True
+except ImportError:
+    HAS_TIMM = False
+    import torchvision.models as models
 
 
 class EmotionHybridLSTMModel(nn.Module):
@@ -12,8 +18,17 @@ class EmotionHybridLSTMModel(nn.Module):
     """
     def __init__(self, num_classes: int = 7, hidden_dim: int = 256, pretrained: bool = True):
         super(EmotionHybridLSTMModel, self).__init__()
-        self.backbone = timm.create_model("efficientnet_b0", pretrained=pretrained, features_only=True)
-        self.feature_dim = self.backbone.feature_info[-1]['num_chs']  # 1280 for EfficientNet-B0
+        
+        if HAS_TIMM:
+            self.backbone = timm.create_model("efficientnet_b0", pretrained=pretrained, features_only=True)
+            self.feature_dim = self.backbone.feature_info[-1]['num_chs']  # 1280
+            self.is_timm = True
+        else:
+            weights = models.EfficientNet_B0_Weights.DEFAULT if pretrained else None
+            eff = models.efficientnet_b0(weights=weights)
+            self.backbone = eff.features
+            self.feature_dim = 1280
+            self.is_timm = False
         
         self.global_pool = nn.AdaptiveAvgPool2d(1)
         self.lstm_cell = CustomLSTMCell(self.feature_dim, hidden_dim)
@@ -33,7 +48,10 @@ class EmotionHybridLSTMModel(nn.Module):
 
         for t in range(seq_len):
             frame = x[:, t, :, :, :]
-            features = self.backbone(frame)[-1]
+            if self.is_timm:
+                features = self.backbone(frame)[-1]
+            else:
+                features = self.backbone(frame)
             x_f = self.global_pool(features).flatten(1)
             h_t, c_t = self.lstm_cell(x_f, (h_t, c_t))
 
