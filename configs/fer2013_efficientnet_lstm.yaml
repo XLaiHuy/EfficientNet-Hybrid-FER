@@ -1,0 +1,28 @@
+model:
+  name: "hybrid_lstm"
+  backbone: "efficientnet_b0"
+  num_classes: 7
+  hidden_dim: 256
+  dropout: 0.6
+
+dataset:
+  name: "fer2013"
+  train_dir: "data/fer2013/train"
+  test_dir: "data/fer2013/test"
+  img_size: [112, 112]
+  batch_size: 128
+  num_workers: 4
+
+training:
+  lr: 0.0001
+  weight_decay: 0.05
+  label_smoothing: 0.1
+  epochs_phase1: 10   # Warmup
+  epochs_phase2: 35   # Fine-tune
+  scheduler:
+    type: "ReduceLROnPlateau"
+    mode: "max"
+    factor: 0.5
+    patience: 3
+  early_stopping:
+    patience: 8
