@@ -10,3 +10,7 @@ venv/
 data/
 *.csv
 evaluation_results/
+*.pth
+*.pt
+*.ckpt
+*.safetensors

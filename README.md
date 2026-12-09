@@ -191,9 +191,10 @@ Training vs. Validation Accuracy and Loss curves ($75.41\%$ Accuracy):
 │   ├── h4.jpg                       # CK+ CNN baseline curves
 │   └── paper/
 │       └── A_Comparative_Study_of_EfficientNet_B0.pdf # Research Paper PDF
-├── checkpoints/                     # Pre-trained model weights
-│   ├── best_hybrid_model_fer2013.pth # FER-2013 SOTA Checkpoint (67.72%)
-│   └── best_ck_model_final.pth       # CK+ SOTA Checkpoint (94.09%)
+├── checkpoints/                     # Pre-trained weights (fetched from GitHub Releases)
+│   └── .gitkeep
+├── scripts/
+│   └── download_checkpoints.py      # Verified SHA-256 downloader for release weights
 ├── configs/                         # Modular training YAML configs
 │   ├── fer2013_efficientnet_lstm.yaml
 │   └── ckplus_efficientnet_lstm.yaml
@@ -267,6 +268,9 @@ python -m venv .venv
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 
 pip install -r requirements.txt
+
+# Download pre-trained checkpoints (46.6 MB total, SHA-256 verified from Release v1.0.0-checkpoints)
+python scripts/download_checkpoints.py
 ```
 
 ---
